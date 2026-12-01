@@ -1,0 +1,10 @@
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+pydantic==2.13.5
+python-multipart==0.0.32
+bleach==6.4.0
+mammoth==1.11.0
+Markdown==3.11
+markdownify==1.2.3

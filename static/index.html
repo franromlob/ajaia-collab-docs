@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ajaia Docs</title>
+  <link rel="stylesheet" href="/vendor/quill/quill.snow.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Sign-in (mocked auth with seeded users) -->
+  <section id="login-view" class="login hidden">
+    <div class="login-card">
+      <div class="brand big"><span class="logo">A</span> Ajaia Docs</div>
+      <p class="muted">Lightweight collaborative documents. Pick a demo account to sign in.</p>
+      <div id="demo-users" class="demo-users"></div>
+      <p class="muted small">Demo auth: no passwords. Sign in as a different user in another browser
+        (or a private window) to test sharing.</p>
+    </div>
+  </section>
+
+  <!-- Main application -->
+  <section id="app-view" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">A</span> Ajaia Docs</div>
+      <div class="topbar-right">
+        <span id="current-user" class="user-chip"></span>
+        <button id="logout-btn" class="btn ghost">Switch user</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <button id="new-doc-btn" class="btn primary full">+ New document</button>
+        <label class="btn full" for="import-new-input">⬆ Import file as new doc</label>
+        <input id="import-new-input" type="file" accept=".txt,.md,.markdown,.docx" hidden />
+        <p class="hint">Supports .txt, .md and .docx (max 2 MB).</p>
+
+        <h3 class="section-title">My documents</h3>
+        <ul id="owned-list" class="doc-list"></ul>
+        <h3 class="section-title">Shared with me</h3>
+        <ul id="shared-list" class="doc-list"></ul>
+      </aside>
+
+      <main class="main">
+        <div id="empty-state" class="empty-state">
+          <h2>No document open</h2>
+          <p class="muted">Create a new document, import a file, or pick one from the sidebar.</p>
+        </div>
+
+        <div id="editor-view" class="hidden">
+          <div id="conflict-banner" class="banner hidden">
+            <span id="conflict-text">This document was changed by someone else.</span>
+            <button id="reload-btn" class="btn small">Reload latest</button>
+          </div>
+          <div class="doc-header">
+            <input id="title-input" class="title-input" maxlength="200" aria-label="Document title" />
+            <span id="role-badge" class="badge"></span>
+            <span id="save-status" class="save-status"></span>
+            <div class="doc-actions">
+              <button id="share-btn" class="btn">Share</button>
+              <label id="import-into-label" class="btn" for="import-into-input" title="Append a .txt, .md or .docx file to this document">⬆ Import into doc</label>
+              <input id="import-into-input" type="file" accept=".txt,.md,.markdown,.docx" hidden />
+              <button id="export-btn" class="btn">Export .md</button>
+              <button id="delete-btn" class="btn danger">Delete</button>
+            </div>
+          </div>
+          <p id="owner-line" class="muted small owner-line"></p>
+          <div class="page">
+            <div id="editor"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Share dialog -->
+  <div id="share-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="share-title">Share document</h2>
+        <button id="share-close" class="btn ghost" aria-label="Close">✕</button>
+      </div>
+      <form id="share-form" class="share-form">
+        <select id="share-user" required></select>
+        <select id="share-role">
+          <option value="editor">Can edit</option>
+          <option value="viewer">Can view</option>
+        </select>
+        <button class="btn primary" type="submit">Share</button>
+      </form>
+      <p id="share-error" class="error hidden"></p>
+      <h3 class="section-title">People with access</h3>
+      <ul id="share-list" class="share-list"></ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/vendor/quill/quill.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

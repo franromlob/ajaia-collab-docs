@@ -1,0 +1,18 @@
+# Render Blueprint: one free web service (FastAPI serves both the API and the static frontend).
+# Set DATABASE_URL to a free Postgres (e.g. Neon or Supabase) for durable storage.
+# Without it the app falls back to SQLite on Render's ephemeral disk (data resets on redeploy).
+services:
+  - type: web
+    name: ajaia-collab-docs
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
